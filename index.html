@@ -515,6 +515,415 @@ input, .box {
   font-size:16px;
   line-height:1.5;
 }
+/* 快捷选择目标商品 */
+.quick-target-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #409eff;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.quick-target-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.68);
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.quick-target-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-target-box {
+    width: 100%;
+    max-width: 760px;
+    height: 92vh;
+    height: 92dvh;
+    max-height: 92vh;
+    max-height: 92dvh;
+    background: #fff;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+.quick-target-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #eee;
+    box-sizing: border-box;
+}
+
+.quick-target-header span {
+    flex-shrink: 0;
+    font-size: 19px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 覆盖全局 button 样式 */
+.quick-target-close,
+.quick-clear-btn,
+.quick-remove-btn,
+.quick-cancel-btn,
+.quick-confirm-btn {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: inherit;
+    line-height: 1;
+}
+
+.quick-target-close {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f2f2f2;
+    color: #333;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* 上方商品区：固定两排，每排 5 个，超出后滚动 */
+.quick-target-list {
+    flex: 0 0 auto;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+
+
+.quick-product-card {
+    min-width: 0;
+    border: 2px solid #e4e7ed;
+    border-radius: 10px;
+    padding: 7px;
+    cursor: pointer;
+    background: #fff;
+    user-select: none;
+    transition: border-color .15s, transform .15s;
+}
+
+.quick-product-card:active {
+    transform: scale(0.97);
+}
+
+.quick-product-card.selected {
+    border-color: #409eff;
+    background: #ecf5ff;
+}
+
+.quick-product-card.disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.quick-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f5f7fa;
+}
+
+.quick-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.quick-count-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 11px;
+    background: #e63946;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-product-name {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #333;
+    text-align: center;
+    line-height: 1.3;
+    word-break: break-all;
+}
+
+.quick-product-price {
+    margin-top: 3px;
+    font-size: 13px;
+    color: #e63946;
+    font-weight: bold;
+    text-align: center;
+}
+
+.quick-target-divider {
+    flex-shrink: 0;
+    height: 10px;
+    margin: 2px 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #409eff 20%,
+        #409eff 80%,
+        transparent
+    );
+}
+
+/* 下方已选区：至少三排，每排 5 个，超出后滚动 */
+.quick-selected-section {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #eee;
+    box-sizing: border-box;
+}
+
+
+
+.quick-selected-header {
+    flex-shrink: 0;
+    padding: 12px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.quick-clear-btn {
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #666;
+    border-radius: 6px;
+    padding: 7px 12px !important;
+    font-size: 14px !important;
+    cursor: pointer;
+}
+
+.quick-selected-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 14px 12px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+
+.quick-empty {
+    grid-column: 1 / -1;
+    padding: 16px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+/* 已选商品只显示图片、数量角标和减少按钮 */
+.quick-selected-item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #e4e7ed;
+    border-radius: 10px;
+    background: #fafafa;
+    overflow: hidden;
+}
+
+.quick-selected-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.quick-selected-item .quick-count-badge {
+    top: 5px;
+    right: 5px;
+    z-index: 2;
+}
+
+.quick-remove-btn {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    z-index: 2;
+    width: 26px !important;
+    height: 26px !important;
+    border: none;
+    border-radius: 50%;
+    background: rgba(230, 57, 70, .92);
+    color: #fff;
+    font-size: 19px !important;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.quick-target-footer {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 12px;
+    padding: 12px 18px 16px;
+    border-top: 1px solid #eee;
+    background: #fff;
+    z-index: 5;
+}
+
+
+.quick-cancel-btn,
+.quick-confirm-btn {
+    flex: 1;
+    padding: 12px !important;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px !important;
+    cursor: pointer;
+}
+
+.quick-cancel-btn {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.quick-confirm-btn {
+    background: #409eff;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* 窄屏仍然保持五列，避免商品纵向拉长 */
+@media (max-width: 560px) {
+    .quick-target-modal {
+        padding: 8px;
+    }
+
+    .quick-target-box {
+        height: 94vh;
+        height: 94dvh;
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: 10px;
+    }
+
+    .quick-target-header {
+        padding: 12px 14px;
+    }
+
+    .quick-target-header span {
+        font-size: 17px;
+    }
+
+    .quick-target-close {
+        width: 32px;
+        height: 32px;
+        font-size: 23px;
+    }
+
+    .quick-target-list,
+    .quick-selected-list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .quick-product-card {
+        padding: 4px;
+        border-width: 1px;
+        border-radius: 8px;
+    }
+
+    .quick-product-name {
+        margin-top: 4px;
+        font-size: 11px;
+        line-height: 1.25;
+    }
+
+    .quick-product-price {
+        margin-top: 2px;
+        font-size: 11px;
+    }
+
+    .quick-count-badge {
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        font-size: 11px;
+    }
+
+    .quick-selected-header {
+        padding: 10px 12px 6px;
+    }
+
+    .quick-clear-btn {
+        padding: 6px 10px !important;
+        font-size: 13px !important;
+    }
+
+    .quick-remove-btn {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 18px !important;
+    }
+
+    .quick-target-footer {
+        padding: 10px 12px 14px;
+        gap: 8px;
+    }
+
+    .quick-cancel-btn,
+    .quick-confirm-btn {
+        padding: 11px !important;
+        font-size: 15px !important;
+    }
+}
+
 
     </style>
 </head>
@@ -663,9 +1072,17 @@ input, .box {
 
         <div class="item">
             <span class="label-text">你最终需要多少积分？</span>
-            <input type="number" id="targetScore" min="0" placeholder="可不填">
+            <div style="flex:1;min-width:0;">
+                <input type="number" id="targetScore" min="0" placeholder="可不填">
+                <button type="button"
+                        class="quick-target-btn"
+                        onclick="openQuickTargetModal()">
+                    快捷选择商品计算
+                </button>
+            </div>
         </div>
         <div class="target-tip">（可不填，不影响计算总积分）</div>
+
     </div>
 
     <button onclick="calc()">开始计算</button>
@@ -702,7 +1119,7 @@ input, .box {
         <tbody>
         <tr>
             <td><span onclick="showTip('名称：幽影摄魂\n类别：弓弩类武器\n耐久值：1000\n攻击力：550-850\n幽：攻击附加200点额外伤害\n影：每次攻击命中目标后叠加一层印记，叠满3层后清除印记并追加450点额外伤害和减速，印记有持续时间\n摄魂：每5次攻击会对范围内的目标施加摄魂buff，持续约2秒，不免疫摄魂的目标会强制打断攻击且无法行动，攻击被摄魂的目标额外造成800点额外伤害并解除摄魂\n*材质为五金')"
-                  style="color:#409eff;cursor:pointer;text-decoration:underline;">幽影摄魂</span></td>
+                      style="color:#409eff;cursor:pointer;text-decoration:underline;">幽影摄魂</span></td>
             <td></td>
             <td>98888</td>
         </tr>
@@ -1105,7 +1522,7 @@ input, .box {
         </tr>
         <tr>
             <td></td>
-            <td><span onclick="showTip('名称：锁雷烬影枪\n效果：攻击力+100，体力消耗-10%\n[烬影]：靠近场地中存在的雷枪时，获得烬影buff，使自身攻击力+10%，移速+50%，持续3秒')"
+            <td><span onclick="showTip('名称：锁雷烬影枪\n效果：攻击力+100，体力消耗-10%\n[烬影]：靠近场地中存在的雷枪时，获得烬影buff，使自身攻击力+10%，移速+100%（可能是这个值），持续3秒')"
                       style="color:#409eff;cursor:pointer;text-decoration:underline;">锁雷烬影枪</span></td>
             <td>58888</td>
         </tr>
@@ -3150,6 +3567,834 @@ document.body.addEventListener('click', function(e) {
             }
         }
     }
+// ========== 快捷选择目标商品：示例数据 ==========
+// maxSelect 表示最多可选择数量；不写或写 1 表示只能选一次
+const quickTargetItems = [
+    {
+        id: "sample_01",
+        name: "幽影摄魂",
+        img: "images/yysh.jpg",
+        score: 98888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_02",
+        name: "动能滑轮组",
+        img: "images/dnhlz.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_03",
+        name: "狩影箭台",
+        img: "images/syjt.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_04",
+        name: "机能头盔",
+        img: "images/jntk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_05",
+        name: "机能拓展程序",
+        img: "images/jntzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_06",
+        name: "机能上衣",
+        img: "images/jnsy.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_07",
+        name: "生命拓展插件",
+        img: "images/smtzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_08",
+        name: "机能反应堆",
+        img: "images/jnfyd.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_09",
+        name: "机能护腿",
+        img: "images/jnht.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_10",
+        name: "机能拓展芯片",
+        img: "images/jntzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_11",
+        name: "机能推进器",
+        img: "images/jntjq.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_12",
+        name: "龙炎铳",
+        img: "images/lyc.jpg",
+        score: 98888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_13",
+        name: "高能燃烧室",
+        img: "images/gnrss.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_14",
+        name: "龙炎收容仓",
+        img: "images/lysrc.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_15",
+        name: "龙炎头盔",
+        img: "images/lytk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_16",
+        name: "龙炎拓展程序",
+        img: "images/lytzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_17",
+        name: "龙炎铠甲",
+        img: "images/lykj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_18",
+        name: "炎盾拓展插件",
+        img: "images/ydtzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_19",
+        name: "龙吟结晶",
+        img: "images/lyjj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_20",
+        name: "龙炎腿甲",
+        img: "images/lytj.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_21",
+        name: "减伤拓展芯片",
+        img: "images/jstzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_22",
+        name: "龙吟装甲板",
+        img: "images/lyzjb.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_23",
+        name: "年兽战鼓",
+        img: "images/nszg.jpg",
+        score: 98888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_24",
+        name: "祥瑞鼓身",
+        img: "images/xrgs.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_25",
+        name: "震岳不息杵",
+        img: "images/zybxc.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_26",
+        name: "年兽头盔",
+        img: "images/nstk.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_27",
+        name: "年兽拓展程序",
+        img: "images/nstzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_28",
+        name: "年兽铠甲",
+        img: "images/nskj.jpg",
+        score: 68888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_29",
+        name: "年兽拓展插件",
+        img: "images/nstzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_30",
+        name: "年兽核能装置",
+        img: "images/nshnzz.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_31",
+        name: "年兽腿甲",
+        img: "images/nstj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_32",
+        name: "年兽拓展芯片",
+        img: "images/nstzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_33",
+        name: "年兽膝甲",
+        img: "images/nsxj.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_34",
+        name: "焱霜星核",
+        img: "images/ysxh.jpg",
+        score: 98888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_35",
+        name: "星核聚能装置",
+        img: "images/xhjnzz.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_36",
+        name: "星核熵增核心",
+        img: "images/xhszhx.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_37",
+        name: "星核头盔",
+        img: "images/xhtk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_38",
+        name: "星核拓展程序",
+        img: "images/xhtzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_39",
+        name: "星核铠甲",
+        img: "images/xhkj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_40",
+        name: "星核拓展插件",
+        img: "images/xhtzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_41",
+        name: "星核炉",
+        img: "images/xhl.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_42",
+        name: "星核护腿",
+        img: "images/xhht.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_43",
+        name: "星核拓展芯片",
+        img: "images/xhtzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_44",
+        name: "星核护膝",
+        img: "images/xhhx.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_45",
+        name: "九霄雷烬",
+        img: "images/jxlj.jpg",
+        score: 98888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_46",
+        name: "电尾追霄柄",
+        img: "images/dwzxb.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_47",
+        name: "锁雷烬影枪",
+        img: "images/sljyq.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_48",
+        name: "九霄头盔",
+        img: "images/jxtk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_49",
+        name: "九霄拓展程序",
+        img: "images/jxtzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_50",
+        name: "九霄铠甲",
+        img: "images/jxkj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_51",
+        name: "九霄拓展插件",
+        img: "images/jxtzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_52",
+        name: "雷脊霄雷炉",
+        img: "images/ljxll.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_53",
+        name: "九霄腿甲",
+        img: "images/jxtj.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_54",
+        name: "九霄拓展芯片",
+        img: "images/jxtzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_55",
+        name: "脉冲烬痕胫",
+        img: "images/mcjhj.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_56",
+        name: "赤耀天刃",
+        img: "images/cytr.jpg",
+        score: 98888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_57",
+        name: "飞刃胚体",
+        img: "images/frpt.jpg",
+        score: 18888,
+        maxSelect: 4
+    },
+    {
+        id: "sample_58",
+        name: "赤耀头盔",
+        img: "images/cytk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_59",
+        name: "赤耀拓展程序",
+        img: "images/cytzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_60",
+        name: "赤耀铠甲",
+        img: "images/cykj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_61",
+        name: "赤耀拓展插件",
+        img: "images/cytzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_62",
+        name: "不熄战心",
+        img: "images/bxzx.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_63",
+        name: "赤耀腿甲",
+        img: "images/cytj.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_64",
+        name: "赤耀拓展芯片",
+        img: "images/cytzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_65",
+        name: "炽焰壁垒",
+        img: "images/cybl.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_66",
+        name: "星空之刃",
+        img: "images/xkzr.jpg",
+        score: 128888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_67",
+        name: "永恒刀镡",
+        img: "images/yhdx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_68",
+        name: "领域核心",
+        img: "images/lyhx.jpg",
+        score: 68888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_69",
+        name: "星空头盔",
+        img: "images/xktk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_70",
+        name: "星空拓展程序",
+        img: "images/xktzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_71",
+        name: "星空铠甲",
+        img: "images/xkkj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_72",
+        name: "星空拓展插件",
+        img: "images/xktzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_73",
+        name: "星空之翼",
+        img: "images/xkzy.jpg",
+        score: 68888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_74",
+        name: "星空腿甲",
+        img: "images/xktj.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_75",
+        name: "星空拓展芯片",
+        img: "images/xktzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_76",
+        name: "星空膝甲",
+        img: "images/xkxj.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_77",
+        name: "极寒裂域",
+        img: "images/jhly.jpg",
+        score: 128888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_78",
+        name: "极寒弹芯",
+        img: "images/jhdx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_79",
+        name: "凛冬封域装置",
+        img: "images/ldfyzz.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_80",
+        name: "极寒头盔",
+        img: "images/jhtk.jpg",
+        score: 28888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_81",
+        name: "极寒拓展程序",
+        img: "images/jhtzcx.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_82",
+        name: "极寒铠甲",
+        img: "images/jhkj.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_83",
+        name: "极寒拓展插件",
+        img: "images/jhtzcj.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_84",
+        name: "凛冬护盾核心",
+        img: "images/ldhdhx.jpg",
+        score: 58888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_85",
+        name: "极寒腿甲",
+        img: "images/jhtj.jpg",
+        score: 48888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_86",
+        name: "极寒拓展芯片",
+        img: "images/jhtzxp.jpg",
+        score: 9888,
+        maxSelect: 1
+    },
+    {
+        id: "sample_87",
+        name: "凛冬动力骨骼",
+        img: "images/lddlgg.jpg",
+        score: 38888,
+        maxSelect: 1
+    },
+];
+
+// 记录每个商品选择了几个
+let quickSelectedMap = {};
+
+function openQuickTargetModal() {
+    quickSelectedMap = {};
+    renderQuickTargetList();
+    renderQuickSelectedList();
+
+    const modal = document.getElementById("quickTargetModal");
+    modal.classList.add("show");
+    document.body.classList.add("body-lock");
+
+    bindQuickScrollLock(
+        document.getElementById("quickTargetList")
+    );
+    bindQuickScrollLock(
+        document.getElementById("quickSelectedList")
+    );
+
+    // 等弹窗显示后，再计算固定行数高度
+    requestAnimationFrame(function () {
+        setQuickListRows("quickTargetList", 2);
+        setQuickListRows("quickSelectedList", 3);
+    });
+}
+
+function setQuickListRows(listId, visibleRows) {
+    const list = document.getElementById(listId);
+    if (!list) return;
+
+    const firstCard = list.querySelector(
+        ".quick-product-card, .quick-selected-item"
+    );
+
+    if (!firstCard) {
+        list.style.maxHeight = "none";
+        return;
+    }
+
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 10;
+    const cardHeight = firstCard.getBoundingClientRect().height;
+
+    list.style.maxHeight =
+        visibleRows * cardHeight +
+        (visibleRows - 1) * gap +
+        "px";
+}
+
+
+function closeQuickTargetModal() {
+    const modal = document.getElementById("quickTargetModal");
+    modal.classList.remove("show");
+    document.body.classList.remove("body-lock");
+}
+
+function bindQuickScrollLock(el) {
+    if (!el || el.dataset.scrollBound === "1") return;
+
+    el.dataset.scrollBound = "1";
+
+    el.addEventListener("touchmove", function (e) {
+        const isAtTop = el.scrollTop <= 0;
+        const isAtBottom =
+            el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+
+        const touch = e.touches[0];
+
+        if (
+            (isAtTop && touch.clientY > touch.startY) ||
+            (isAtBottom && touch.clientY < touch.startY)
+        ) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+}
+
+function addQuickTarget(id) {
+    const item = quickTargetItems.find(i => i.id === id);
+    if (!item) return;
+
+    const current = quickSelectedMap[id] || 0;
+    const max = Number(item.maxSelect) || 1;
+
+    if (current >= max) {
+        alert("该商品最多选择 " + max + " 个");
+        return;
+    }
+
+    quickSelectedMap[id] = current + 1;
+    renderQuickTargetList();
+    renderQuickSelectedList();
+}
+
+function removeQuickTarget(id) {
+    if (!quickSelectedMap[id]) return;
+
+    quickSelectedMap[id] -= 1;
+
+    if (quickSelectedMap[id] <= 0) {
+        delete quickSelectedMap[id];
+    }
+
+    renderQuickTargetList();
+    renderQuickSelectedList();
+}
+
+function clearQuickSelected() {
+    quickSelectedMap = {};
+    renderQuickTargetList();
+    renderQuickSelectedList();
+}
+
+function renderQuickTargetList() {
+    const box = document.getElementById("quickTargetList");
+    box.innerHTML = "";
+
+    quickTargetItems.forEach(item => {
+        const selectedNum = quickSelectedMap[item.id] || 0;
+        const max = Number(item.maxSelect) || 1;
+        const full = selectedNum >= max;
+
+        const card = document.createElement("div");
+        card.className =
+            "quick-product-card" +
+            (selectedNum > 0 ? " selected" : "") +
+            (full ? " disabled" : "");
+
+        card.innerHTML = `
+            <div class="quick-img-wrap">
+                <img src="${item.img}" alt="${item.name}">
+                ${selectedNum > 0 ? `
+                    <span class="quick-count-badge">×${selectedNum}</span>
+                ` : ""}
+            </div>
+            <div class="quick-product-name">${item.name}</div>
+            <div class="quick-product-price">
+                ${item.score.toLocaleString()} 积分
+            </div>
+        `;
+
+        card.onclick = function () {
+            if (full) return;
+            addQuickTarget(item.id);
+        };
+
+        box.appendChild(card);
+    });
+}
+
+function renderQuickSelectedList() {
+    const box = document.getElementById("quickSelectedList");
+    box.innerHTML = "";
+
+    const ids = Object.keys(quickSelectedMap);
+
+    if (ids.length === 0) {
+        box.innerHTML = `
+            <div class="quick-empty">尚未选择商品</div>
+        `;
+        return;
+    }
+
+    ids.forEach(id => {
+        const item = quickTargetItems.find(i => i.id === id);
+        if (!item) return;
+
+        const num = quickSelectedMap[id];
+
+        const row = document.createElement("div");
+        row.className = "quick-selected-item";
+        row.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            ${num > 1 ? `
+                <span class="quick-count-badge">×${num}</span>
+            ` : ""}
+            <button type="button"
+                    class="quick-remove-btn"
+                    aria-label="减少一个">－</button>
+        `;
+
+        row.querySelector(".quick-remove-btn").onclick = function () {
+            removeQuickTarget(id);
+        };
+
+        box.appendChild(row);
+    });
+}
+
+
+function confirmQuickTarget() {
+    let total = 0;
+    let totalCount = 0;
+
+    Object.keys(quickSelectedMap).forEach(id => {
+        const item = quickTargetItems.find(i => i.id === id);
+        if (!item) return;
+
+        const num = quickSelectedMap[id];
+        total += item.score * num;
+        totalCount += num;
+    });
+
+    if (totalCount === 0) {
+        alert("请先选择商品");
+        return;
+    }
+
+    document.getElementById("targetScore").value = total;
+    closeQuickTargetModal();
+
+    // 如果后续计算依赖输入框变化，可以手动触发
+    const targetInput = document.getElementById("targetScore");
+    targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+}
 
     // ====================== 所需积分计算器 ======================
     function calcNeedTotal() {
@@ -3358,7 +4603,7 @@ backTopBtn.addEventListener('click',function(){
 
         // 格式：new Date(年份, 月份-1, 日期, 时, 分, 秒)
         // 1月30日 = 月份填0；7月30日 = 月份填6
-        const startTimestamp = new Date(2026, 11, 11, 11, 30, 0).getTime();
+        const startTimestamp = new Date(2026, 11, 25, 11, 30, 0).getTime();
         // ==========================================================
 
         function updateCountTime() {
@@ -4174,7 +5419,60 @@ showList.push(...random4);
             questionInputBind = true;
         },0)
     }
+
+    let quickResizeTimer = null;
+
+window.addEventListener("resize", function () {
+    clearTimeout(quickResizeTimer);
+
+    quickResizeTimer = setTimeout(function () {
+        const modal = document.getElementById("quickTargetModal");
+        if (!modal || !modal.classList.contains("show")) return;
+
+        setQuickListRows("quickTargetList", 2);
+        setQuickListRows("quickSelectedList", 3);
+
+    }, 100);
+});
+
 </script>
+<!-- 快捷选择目标商品弹窗 -->
+<div id="quickTargetModal" class="quick-target-modal">
+    <div class="quick-target-box">
+        <div class="quick-target-header">
+            <span>选择目标商品</span>
+            <button type="button"
+                    class="quick-target-close"
+                    onclick="closeQuickTargetModal()">×</button>
+        </div>
+
+        <!-- 上方：全部商品，独立滚动 -->
+        <div id="quickTargetList" class="quick-target-list"></div>
+
+        <!-- 中间明显间隔 -->
+        <div class="quick-target-divider"></div>
+
+        <!-- 下方：已选商品 -->
+        <div class="quick-selected-section">
+            <div class="quick-selected-header">
+                <span>已选商品</span>
+                <button type="button"
+                        class="quick-clear-btn"
+                        onclick="clearQuickSelected()">清空</button>
+            </div>
+            <div id="quickSelectedList" class="quick-selected-list"></div>
+        </div>
+
+        <div class="quick-target-footer">
+            <button type="button"
+                    class="quick-cancel-btn"
+                    onclick="closeQuickTargetModal()">取消</button>
+            <button type="button"
+                    class="quick-confirm-btn"
+                    onclick="confirmQuickTarget()">确认计算</button>
+        </div>
+    </div>
+</div>
 
 
 
